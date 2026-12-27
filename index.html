@@ -8,9 +8,9 @@
 document.bgColor = "black"
 
 e = document.createElement("div")
-e.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:25px;word-break:break-word;white-space:pre-wrap;user-select:none;")
+e.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:25px;word-break:break-word;white-space:pre-wrap")
 document.body.appendChild(e)
-tab = `<font style='color:black;font-size:25px'>...</font>`
+tab = `<font style='color:#333;font-size:25px'>...</font>`
 e.innerHTML =
 `<a href='https://crust-ulum.github.io/Crustulum' style='font-size:50px;color:#ff0'>Crustulum</a>
 this is where you can find all my web projects.
@@ -28,14 +28,50 @@ ${tab}<a href='https://crust-ulum.github.io/plentiful/view_extra.html' style='co
 ${tab}<a href='https://crust-ulum.github.io/plentiful/view_plen.html' style='color:#ff0;font-size:25px'>Plentula</a> - cursed-digit engine: numbers written in sets generating adics
 <a href='https://crust-ulum.github.io' style='color:#ff0;font-size:25px'>cursutlum</a> - fake homepage (gotten by removing the project name from the url)
 
-<font style='color:#f0f;font-size:25px' onclick="llama(1)">[1]</font> <font style='color:#f0f;font-size:25px' onclick="llama(2)">[2]</font> <font style='color:#f0f;font-size:25px' onclick="llama(3)">[3]</font> <font style='color:#f0f;font-size:25px' onclick="llama(4)">[4]</font> <font style='color:#f0f;font-size:25px' onclick="llama(5)">[5]</font> <font style='color:#f0f;font-size:25px' onclick="llama(6)">[6]</font> 
+<font style='color:#f0f;font-size:25px;user-select:none' onclick="llama(1)">[1]</font> <font style='color:#f0f;font-size:25px;user-select:none' onclick="llama(2)">[2]</font> <font style='color:#f0f;font-size:25px;user-select:none' onclick="llama(3)">[3]</font> <font style='color:#f0f;font-size:25px;user-select:none' onclick="llama(4)">[4]</font> <font style='color:#f0f;font-size:25px;user-select:none' onclick="llama(5)">[5]</font> <font style='color:#f0f;font-size:25px;user-select:none' onclick="llama(6)">[6]</font> 
 `
+//document.body.appendChild(document.createElement("br"))
+e2 = document.createElement("div")
+e2.setAttribute("style","font-family:'consolas',monospace;color:white;font-size:25px;word-break:break-word;white-space:pre-wrap;user-select:none")
+document.body.appendChild(e2)
+e2.innerHTML = `<font style='color:#f0f;font-size:25px;user-select:none'>_ _ _ _ _ _ _</font>`
 
 aud = 'aHR0cHM6Ly9odG1sLWNsYXNzaWMuaXRjaC56b25lL2h0bWwvOTQ4NzA1L2h0bWw1Z2FtZS9zbmRfc3ltMD-ub2dn'
+code = []; active = false
 function llama(x) {
     w = new Audio(atob(aud.replace("-",'EIMQUY'[x-1])))
     w.preservesPitch = false; w.playbackRate = 2
     w.play()
+    code.push(x)
+    if (code.length == 7) {
+        if (btoa(JSON.stringify(code)) == 'WzUsNCwyLDIsNCw2LDVd') {
+            active = true
+            e2.innerHTML = "<font style='color:#f0f;font-size:25px;user-select:none'># # # # # # #</font>"
+            setInterval(corrupt, 125)
+            setTimeout(()=>{llama=()=>{}}, 500)
+            setTimeout(()=>{e2.innerHTML = ""}, 3000)
+        }
+        code = []
+    }
+    if (!active) e2.innerHTML = `<font style='color:#f0f;font-size:25px;user-select:none'>${new Array(7).fill(0).map((x,ix)=>code[ix]==undefined?"_":code[ix]).join(" ")}</font>`
+}
+function corrupt() {
+    let e2 = e.innerHTML.split("")
+    let cm = Math.floor(Math.random()*3)
+    if (cm == 0) {
+        let i = Math.floor(Math.random()*e2.length)
+        let j = Math.floor(Math.random()*e2.length)
+        let i_ = e2[i]
+        let j_ = e2[j]
+        e2[j] = i_
+        e2[i] = j_
+    } else if (cm == 1) {
+        e2[Math.floor(Math.random()*e2.length)] = e2[Math.floor(Math.random()*e2.length)]
+    } else if (cm == 2) {
+        let copylength = Math.floor(Math.random()*10)+1
+        e2.splice(Math.floor(Math.random()*e2.length),0,e.innerHTML.substr(Math.floor(Math.random()*(e2.length-copylength)),copylength))
+    }
+    e.innerHTML = e2.join("")
 }
 </script>
 </body>
